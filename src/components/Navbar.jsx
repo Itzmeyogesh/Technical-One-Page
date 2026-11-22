@@ -1,6 +1,6 @@
 import {
   Home,
-  Briefcase,
+  Building2,
   GraduationCap,
   FolderKanban,
   Clock3,
@@ -17,9 +17,9 @@ export default function Navbar() {
       icon: Home,
     },
     {
-      name: "Services",
-      href: "#services",
-      icon: Briefcase,
+      name: "Clients",
+      href: "#clients",
+      icon: Building2,
     },
     {
       name: "Internships",

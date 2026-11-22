@@ -1,8 +1,21 @@
-import { motion } from "framer-motion";
-import { Quote, Star } from "lucide-react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Quote, Star, ChevronDown } from "lucide-react";
 
 export default function Testimonials() {
+  const [expandedIndex, setExpandedIndex] = useState(null);
+
+  const toggleCard = (index) => {
+    setExpandedIndex((prev) => (prev === index ? null : index));
+  };
+
   const testimonials = [
+    {
+      name: "Priyadarshini R",
+      role: "AI Application Developer at Tech Jose",
+      review:
+        "My AI/ML internship at Technical One gave me hands-on experience in building machine learning workflows, preprocessing real datasets, and developing functional AI applications. The structured mentorship and weekly project sprints directly helped me secure my role as an AI Application Developer at Tech Jose.",
+    },
     {
       name: "Keerthi Darapaneni",
       role: "AI/ML Intern",
@@ -37,7 +50,7 @@ export default function Testimonials() {
       name: "Priyadarshini M",
       role: "Python Engineer at Infosys",
       review:
-        "My internship at Technical One provided hands-on experience with Python development, real-world projects, and industry best practices. The mentorship and practical learning helped me secure a Python Engineer position at Infosys as a Python Engineer with confidence.",
+        "My internship at Technical One provided hands-on experience with Python development, real-world projects, and industry best practices. The mentorship and practical learning helped me secure a Python Engineer position at Infosys with confidence.",
     },
   ];
 
@@ -63,66 +76,86 @@ export default function Testimonials() {
 
           <p className="section-description">
             Real success stories from students and professionals who
-            completed internships and projects at Technical One.
+            completed internships and projects at Technical One. Click any card to read their full story.
           </p>
         </div>
 
-        {/* Testimonial Cards */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {testimonials.map((item, index) => (
-            <motion.div
-              key={index}
-              initial={{
-                opacity: 0,
-                y: 40,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
-              transition={{
-                duration: 0.6,
-                delay: index * 0.1,
-              }}
-              viewport={{
-                once: true,
-              }}
-              whileHover={{
-                y: -10,
-              }}
-              className="glass rounded-[32px] p-8 relative overflow-hidden"
-            >
-              <Quote
-                size={40}
-                className="text-cyan-400 mb-6"
-              />
+        {/* Minimized / Expandable Testimonial Cards */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+          {testimonials.map((item, index) => {
+            const isOpen = expandedIndex === index;
 
-              <div className="flex gap-1 mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    size={18}
-                    fill="currentColor"
-                    className="text-yellow-400"
-                  />
-                ))}
-              </div>
+            return (
+              <motion.div
+                key={index}
+                layout
+                onClick={() => toggleCard(index)}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.08 }}
+                viewport={{ once: true }}
+                className={`glass rounded-[28px] p-6 relative overflow-hidden cursor-pointer border transition-colors ${
+                  isOpen
+                    ? "border-cyan-400/50 bg-white/[0.06]"
+                    : "border-white/10 hover:border-cyan-400/30"
+                }`}
+              >
+                {/* Minimized Header (Always Visible) */}
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <h4 className="font-bold text-lg text-white">
+                      {item.name}
+                    </h4>
+                    <p className="text-cyan-400 text-sm font-medium mt-0.5">
+                      {item.role}
+                    </p>
+                    <div className="flex gap-1 mt-2.5">
+                      {[...Array(5)].map((_, i) => (
+                        <Star
+                          key={i}
+                          size={14}
+                          fill="currentColor"
+                          className="text-yellow-400"
+                        />
+                      ))}
+                    </div>
+                  </div>
 
-              <p className="text-gray-300 leading-8 mb-8">
-                "{item.review}"
-              </p>
+                  <motion.div
+                    animate={{ rotate: isOpen ? 180 : 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="p-2.5 rounded-full bg-white/5 text-cyan-400 shrink-0"
+                  >
+                    <ChevronDown size={20} />
+                  </motion.div>
+                </div>
 
-              <div>
-                <h4 className="font-bold text-lg">
-                  {item.name}
-                </h4>
-
-                <p className="text-cyan-400 text-sm">
-                  {item.role}
-                </p>
-              </div>
-            </motion.div>
-          ))}
+                {/* Expandable Review Body */}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      key="content"
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                      className="overflow-hidden"
+                    >
+                      <div className="pt-5 mt-5 border-t border-white/10">
+                        <Quote
+                          size={28}
+                          className="text-cyan-400/70 mb-3"
+                        />
+                        <p className="text-gray-300 text-sm leading-7">
+                          "{item.review}"
+                        </p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
         </div>
 
         {/* Bottom Stats */}

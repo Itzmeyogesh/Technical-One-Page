@@ -1,7 +1,7 @@
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 
-import Services from "../sections/Services";
+import Clients from "../sections/Clients";
 import Internships from "../sections/Internships";
 import Timeline from "../sections/Timeline";
 import Projects from "../sections/Projects";
@@ -18,7 +18,7 @@ export default function Home() {
 
       <Hero />
 
-      <Services />
+      <Clients />
 
       <Internships />
 
