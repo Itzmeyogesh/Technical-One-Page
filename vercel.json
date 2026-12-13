@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/verify",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/documents",
+      "destination": "/index.html"
+    }
+  ]
+}
