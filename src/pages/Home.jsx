@@ -1,5 +1,7 @@
+import { useState } from "react";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
+import MetricStrip from "../components/MetricStrip";
 
 import Clients from "../sections/Clients";
 import Internships from "../sections/Internships";
@@ -12,15 +14,24 @@ import Contact from "../sections/Contact";
 import Footer from "../components/Footer";
 
 export default function Home() {
+  const [selectedTrack, setSelectedTrack] = useState("");
+
+  const applyForTrack = (trackTitle) => {
+    setSelectedTrack(trackTitle);
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <div className="bg-grid min-h-screen text-white">
       <Navbar />
 
       <Hero />
 
+      <MetricStrip />
+
       <Clients />
 
-      <Internships />
+      <Internships onApplyTrack={applyForTrack} />
 
       <Timeline />
 
@@ -30,7 +41,7 @@ export default function Home() {
 
       <Testimonials />
 
-      <Contact />
+      <Contact selectedTrack={selectedTrack} />
 
       <Footer />
     </div>

@@ -10,9 +10,11 @@ import {
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
+import { tracksData } from "../data/tracksData";
 
-export default function ContactForm() {
+export default function ContactForm({ selectedTrack = "" }) {
   const [status, setStatus] = useState("idle"); // idle | loading | success | error
+  const [domain, setDomain] = useState(selectedTrack);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -33,6 +35,7 @@ export default function ContactForm() {
       if (response.ok) {
         setStatus("success");
         form.reset();
+        setDomain("");
       } else {
         setStatus("error");
       }
@@ -179,6 +182,8 @@ export default function ContactForm() {
         <select
           name="domain"
           required
+          value={domain}
+          onChange={(event) => setDomain(event.target.value)}
           className="
           w-full
           bg-[#0f172a]
@@ -196,13 +201,11 @@ export default function ContactForm() {
           <option value="" className="bg-slate-900 text-gray-400">
             Select Internship Domain
           </option>
-          <option value="Web Development" className="bg-slate-900 text-white">Web Development</option>
-          <option value="Java Development" className="bg-slate-900 text-white">Java Development</option>
-          <option value="AI / Machine Learning" className="bg-slate-900 text-white">AI / Machine Learning</option>
-          <option value="Power BI" className="bg-slate-900 text-white">Power BI</option>
-          <option value="Cloud & DevOps" className="bg-slate-900 text-white">Cloud & DevOps</option>
-          <option value="Year 2038 Research" className="bg-slate-900 text-white">Year 2038 Research</option>
-          <option value="Leap Second Research" className="bg-slate-900 text-white">Leap Second Research</option>
+          {tracksData.map((track) => (
+            <option key={track.id} value={track.title} className="bg-slate-900 text-white">
+              {track.title}
+            </option>
+          ))}
         </select>
       </div>
 

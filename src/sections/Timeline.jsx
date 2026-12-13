@@ -5,6 +5,7 @@ import {
   Laptop,
   Award,
 } from "lucide-react";
+import SectionBackdrop from "../components/SectionBackdrop";
 
 export default function Timeline() {
   const steps = [
@@ -37,13 +38,9 @@ export default function Timeline() {
   return (
     <section
       id="timeline"
-      className="py-32 px-6 relative overflow-hidden"
+      className="site-section py-32 px-6 overflow-hidden"
     >
-      {/* Background Glow */}
-
-      <div className="absolute top-0 left-0 w-96 h-96 bg-cyan-500/10 blur-[150px] rounded-full" />
-
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-500/10 blur-[150px] rounded-full" />
+      <SectionBackdrop variant="violet" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Heading */}

@@ -5,14 +5,16 @@ import {
   Rocket,
   Building2,
 } from "lucide-react";
+import SectionBackdrop from "../components/SectionBackdrop";
 
 export default function Leadership() {
   return (
     <section
       id="leadership"
-      className="py-24 px-6 bg-gradient-to-b from-slate-950 to-slate-900"
+      className="site-section py-24 px-6 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto">
+      <SectionBackdrop variant="indigo" />
+      <div className="site-section__content max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-16">
           <span className="text-cyan-400 font-semibold tracking-wider uppercase">

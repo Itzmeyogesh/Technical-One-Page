@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import SpotlightCard from "./SpotlightCard";
 
 export default function ServiceCard({
   icon,
@@ -7,7 +7,7 @@ export default function ServiceCard({
   description,
 }) {
   return (
-    <motion.div
+    <SpotlightCard
       initial={{
         opacity: 0,
         y: 40,
@@ -26,31 +26,12 @@ export default function ServiceCard({
         y: -10,
       }}
       className="
-      glass
       rounded-3xl
       p-8
-      relative
-      overflow-hidden
       group
       h-full
       "
     >
-      {/* Hover Glow */}
-      <div
-        className="
-        absolute
-        inset-0
-        opacity-0
-        group-hover:opacity-100
-        transition-all
-        duration-500
-        bg-gradient-to-br
-        from-cyan-500/10
-        via-blue-500/10
-        to-purple-500/10
-        "
-      />
-
       <div className="relative z-10">
         {/* Icon */}
         <div
@@ -113,6 +94,6 @@ export default function ServiceCard({
           <ArrowRight size={18} />
         </div>
       </div>
-    </motion.div>
+    </SpotlightCard>
   );
 }

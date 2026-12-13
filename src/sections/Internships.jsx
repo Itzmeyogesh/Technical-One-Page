@@ -1,276 +1,90 @@
-import { motion } from "framer-motion";
-import {
-  Laptop,
-  Building2,
-  Award,
-  Users,
-  Clock3,
-  ArrowRight,
-} from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Award, Clock3, Laptop, Users } from "lucide-react";
+import CurriculumDrawer from "../components/CurriculumDrawer";
+import SectionBackdrop from "../components/SectionBackdrop";
+import SpotlightCard from "../components/SpotlightCard";
+import { tracksData } from "../data/tracksData";
 
-export default function Internships() {
-  const internships = [
-    {
-      title: "Web Development Internship",
-      duration: "4 - 12 Weeks",
-      mode: "Online & Offline",
-      icon: <Laptop size={36} />,
-      description:
-        "Build responsive websites and modern web applications using React, JavaScript, Tailwind CSS and industry best practices.",
-    },
-    {
-      title: "Java Development Internship",
-      duration: "4 - 12 Weeks",
-      mode: "Online & Offline",
-      icon: <Building2 size={36} />,
-      description:
-        "Learn Core Java, OOP, JDBC, Servlets and backend development while working on real-world projects.",
-    },
-    {
-      title: "AI / Machine Learning Internship",
-      duration: "4 - 12 Weeks",
-      mode: "Online & Offline",
-      icon: <Users size={36} />,
-      description:
-        "Work with Python, Machine Learning models, data analysis and AI-powered solutions.",
-    },
-  ];
+export default function Internships({ onApplyTrack }) {
+  const [activeTrack, setActiveTrack] = useState(null);
 
   return (
-    <section
-      id="internships"
-      className="relative py-32 px-6 overflow-hidden"
-    >
-      {/* Background Effects */}
+    <>
+      <section id="internships" className="site-section overflow-hidden px-6 py-24 sm:py-32">
+        <SectionBackdrop variant="cyan" />
+        <div className="relative z-10 mx-auto max-w-7xl">
+          <div className="mb-14 text-center sm:mb-20">
+            <span className="text-sm font-semibold uppercase tracking-[0.22em] text-cyan-300">Internship programs</span>
+            <h2 className="mt-5 text-4xl font-black tracking-tight text-white sm:text-6xl">
+              Choose your <span className="gradient-text">technical track</span>
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-400 sm:text-lg">
+              Learn by building, with structured mentorship, practical tools, and a capstone in every domain.
+            </p>
+          </div>
 
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-cyan-500/10 blur-[180px] rounded-full"></div>
-
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-purple-500/10 blur-[180px] rounded-full"></div>
-
-      <div className="relative z-10 max-w-7xl mx-auto">
-        {/* Heading */}
-
-        <div className="text-center mb-24">
-          <span className="text-cyan-400 font-semibold tracking-[4px] uppercase">
-            Internship Programs
-          </span>
-
-          <h2 className="text-5xl md:text-7xl font-black mt-6">
-            Start Your
-            <span className="gradient-text block">
-              Career Journey
-            </span>
-          </h2>
-
-          <p className="text-gray-400 max-w-3xl mx-auto mt-8 text-lg leading-8">
-            Practical internship programs designed to
-            help students gain real-world experience,
-            technical skills and industry exposure.
-          </p>
-        </div>
-
-        {/* Internship Cards */}
-
-        <div className="grid lg:grid-cols-3 gap-8">
-          {internships.map((item, index) => (
-            <motion.div
-              key={index}
-              initial={{
-                opacity: 0,
-                y: 50,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
-              transition={{
-                duration: 0.6,
-                delay: index * 0.15,
-              }}
-              viewport={{ once: true }}
-              whileHover={{
-                y: -12,
-              }}
-              className="
-              glass
-              rounded-[36px]
-              p-8
-              relative
-              overflow-hidden
-              group
-              "
-            >
-              <div
-                className="
-                absolute
-                inset-0
-                opacity-0
-                group-hover:opacity-100
-                transition-all
-                duration-500
-                bg-gradient-to-br
-                from-cyan-500/10
-                via-indigo-500/10
-                to-purple-500/10
-                "
-              ></div>
-
-              <div className="relative z-10">
-                {/* Icon */}
-
-                <div
-                  className="
-                  w-18
-                  h-18
-                  rounded-3xl
-                  bg-gradient-to-r
-                  from-cyan-500
-                  to-purple-600
-                  flex
-                  items-center
-                  justify-center
-                  mb-8
-                  shadow-xl
-                  "
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {tracksData.map((track, index) => {
+              const Icon = track.icon;
+              return (
+                <SpotlightCard
+                  key={track.id}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: (index % 3) * 0.07 }}
+                  whileHover={{ y: -5 }}
+                  className="flex flex-col rounded-3xl p-6 sm:p-7"
                 >
-                  {item.icon}
-                </div>
-
-                <h3 className="text-2xl font-bold mb-5">
-                  {item.title}
-                </h3>
-
-                <p className="text-gray-400 leading-8 mb-6">
-                  {item.description}
-                </p>
-
-                {/* Details */}
-
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3 text-gray-300">
-                    <Clock3 size={18} />
-                    <span>{item.duration}</span>
-                  </div>
-
-                  <div className="flex items-center gap-3 text-gray-300">
-                    <Laptop size={18} />
-                    <span>{item.mode}</span>
-                  </div>
-
-                  <div className="flex items-center gap-3 text-gray-300">
-                    <Award size={18} />
-                    <span>
-                      Offer Letter & Certificate
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.08] text-cyan-200">
+                      <Icon size={24} />
+                    </span>
+                    <span className="rounded-full border border-emerald-300/20 bg-emerald-300/[0.08] px-3 py-1.5 text-[11px] font-medium text-emerald-200">
+                      {track.cohort}
                     </span>
                   </div>
-                </div>
-
-                <a
-                  href="#contact"
-                  className="
-                  mt-8
-                  inline-flex
-                  items-center
-                  gap-3
-                  text-cyan-400
-                  font-semibold
-                  "
-                >
-                  Apply Now
-
-                  <ArrowRight size={18} />
-                </a>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Benefits Section */}
-
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 60,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: 0.8,
-          }}
-          viewport={{ once: true }}
-          className="
-          mt-24
-          glass
-          rounded-[40px]
-          p-10
-          md:p-14
-          "
-        >
-          <div className="grid md:grid-cols-4 gap-8 text-center">
-            <div>
-              <Award
-                size={40}
-                className="mx-auto text-cyan-400 mb-4"
-              />
-
-              <h4 className="font-bold text-xl mb-2">
-                Certificate
-              </h4>
-
-              <p className="text-gray-400">
-                Completion Certificate
-              </p>
-            </div>
-
-            <div>
-              <Users
-                size={40}
-                className="mx-auto text-purple-400 mb-4"
-              />
-
-              <h4 className="font-bold text-xl mb-2">
-                Mentorship
-              </h4>
-
-              <p className="text-gray-400">
-                Weekly Mentor Guidance
-              </p>
-            </div>
-
-            <div>
-              <Laptop
-                size={40}
-                className="mx-auto text-cyan-400 mb-4"
-              />
-
-              <h4 className="font-bold text-xl mb-2">
-                Projects
-              </h4>
-
-              <p className="text-gray-400">
-                Client-Based Projects
-              </p>
-            </div>
-
-            <div>
-              <Building2
-                size={40}
-                className="mx-auto text-purple-400 mb-4"
-              />
-
-              <h4 className="font-bold text-xl mb-2">
-                Placement
-              </h4>
-
-              <p className="text-gray-400">
-                Career Assistance
-              </p>
-            </div>
+                  <h3 className="mt-6 text-xl font-bold text-white">{track.title}</h3>
+                  <p className="mt-3 min-h-[72px] text-sm leading-6 text-slate-400">{track.description}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {track.stack.map((tool) => (
+                      <span key={tool} className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 text-xs text-slate-300">
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-5 flex items-center gap-4 border-t border-white/[0.08] pt-4 text-xs text-slate-400">
+                    <span className="inline-flex items-center gap-1.5"><Clock3 size={14} /> 4 weeks</span>
+                    <span className="inline-flex items-center gap-1.5"><Laptop size={14} /> Remote / Hybrid</span>
+                    <span className="inline-flex items-center gap-1.5"><Award size={14} /> Certificate</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTrack(track)}
+                    className="mt-6 inline-flex items-center gap-2 self-start text-sm font-semibold text-cyan-300 transition hover:gap-3 hover:text-cyan-200"
+                  >
+                    View Syllabus &amp; Roadmap <ArrowRight size={16} />
+                  </button>
+                </SpotlightCard>
+              );
+            })}
           </div>
-        </motion.div>
-      </div>
-    </section>
+
+          <div className="mt-12 grid gap-4 rounded-3xl border border-white/[0.08] bg-white/[0.025] p-6 sm:grid-cols-3 sm:p-8">
+            <div className="flex items-center gap-3 text-sm text-slate-300"><Users className="text-cyan-300" size={20} /> Weekly mentor guidance</div>
+            <div className="flex items-center gap-3 text-sm text-slate-300"><Laptop className="text-indigo-300" size={20} /> Hands-on project work</div>
+            <div className="flex items-center gap-3 text-sm text-slate-300"><Award className="text-cyan-300" size={20} /> Completion certificate</div>
+          </div>
+        </div>
+      </section>
+      <CurriculumDrawer
+        track={activeTrack}
+        onClose={() => setActiveTrack(null)}
+        onApply={(trackTitle) => {
+          setActiveTrack(null);
+          onApplyTrack(trackTitle);
+        }}
+      />
+    </>
   );
 }

@@ -5,18 +5,15 @@ import {
 } from "lucide-react";
 
 import ContactForm from "../components/ContactForm";
+import SectionBackdrop from "../components/SectionBackdrop";
 
-export default function Contact() {
+export default function Contact({ selectedTrack }) {
   return (
     <section
       id="contact"
-      className="py-32 px-6 relative overflow-hidden"
+      className="site-section py-32 px-6 overflow-hidden"
     >
-      {/* Background Effects */}
-
-      <div className="absolute top-0 left-0 w-96 h-96 bg-cyan-500/10 blur-[150px] rounded-full" />
-
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-500/10 blur-[150px] rounded-full" />
+      <SectionBackdrop variant="teal" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Heading */}
@@ -139,11 +136,9 @@ export default function Contact() {
                   <p className="font-semibold leading-7">
                     Technical One
                     <br />
-                    5th Floor, The Hub Building
+                    The Hub Building, Meera Nagar
                     <br />
-                    Koregaon Park
-                    <br />
-                    Pune, Maharashtra
+                    Koregaon Park, Pune, Maharashtra
                   </p>
                 </div>
               </div>
@@ -180,7 +175,7 @@ export default function Contact() {
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}
           >
-            <ContactForm />
+            <ContactForm key={selectedTrack || "default"} selectedTrack={selectedTrack} />
           </motion.div>
         </div>
       </div>

@@ -4,13 +4,13 @@ import {
   MapPin,
   ArrowUp,
 } from "lucide-react";
+import { Link } from "react-router-dom";
+import SectionBackdrop from "./SectionBackdrop";
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/10">
-      {/* Background Effects */}
-      <div className="absolute top-0 left-0 w-80 h-80 bg-cyan-500/10 blur-[120px] rounded-full" />
-      <div className="absolute bottom-0 right-0 w-80 h-80 bg-purple-500/10 blur-[120px] rounded-full" />
+    <footer className="site-section overflow-hidden border-t border-white/10">
+      <SectionBackdrop variant="indigo" />
 
       <div className="max-w-7xl mx-auto px-6 py-16 relative z-10">
         {/* Main Footer */}
@@ -79,11 +79,16 @@ export default function Footer() {
 
               <li>
                 <a
-                  href="#domains"
+                  href="#internships"
                   className="hover:text-cyan-400 transition"
                 >
-                  Domains
+                  Internship Tracks
                 </a>
+              </li>
+              <li>
+                <Link to="/verify" className="hover:text-cyan-400 transition">
+                  Verify Certificate
+                </Link>
               </li>
 
               <li>
@@ -104,11 +109,11 @@ export default function Footer() {
             </h4>
 
             <ul className="space-y-3 text-gray-400">
-              <li>Web Development</li>
-              <li>Java Development</li>
-              <li>AI / Machine Learning</li>
-              <li>Power BI</li>
-              <li>Core Research</li>
+              <li>QA Automation Engineering</li>
+              <li>AI &amp; Machine Learning</li>
+              <li>Java Full-Stack Development</li>
+              <li>Modern Web Development</li>
+              <li>Power BI &amp; Data Analytics</li>
             </ul>
           </div>
 
@@ -137,9 +142,10 @@ export default function Footer() {
                 />
 
                 <span className="text-gray-400">
-                  Koregaon Park, Pune, Maharashtra
+                  The Hub Building, Meera Nagar, Koregaon Park, Pune, Maharashtra
                 </span>
               </div>
+              <p className="text-xs text-gray-500">MSME: UDYAM-MH-05-0075541</p>
             </div>
           </div>
         </div>

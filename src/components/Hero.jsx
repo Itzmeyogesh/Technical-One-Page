@@ -18,6 +18,7 @@ import {
   MapPin,
   Building2,
 } from "lucide-react";
+import SectionBackdrop from "./SectionBackdrop";
 
 export default function Hero() {
   const [activeModal, setActiveModal] = useState(null); // "active-batch" | "alumni-portal" | null
@@ -210,7 +211,7 @@ export default function Hero() {
       id="home"
       className="
       hero-typography
-      relative
+      site-section
       min-h-screen
       flex
       items-center
@@ -237,10 +238,7 @@ export default function Hero() {
         }
       `}</style>
 
-      {/* Background Lighting & Grid */}
-      <div className="absolute inset-0 bg-grid opacity-80"></div>
-      <div className="absolute -top-24 left-1/4 w-[540px] h-[540px] bg-cyan-500/15 blur-[180px] rounded-full pointer-events-none"></div>
-      <div className="absolute bottom-10 right-1/4 w-[540px] h-[540px] bg-purple-600/15 blur-[180px] rounded-full pointer-events-none"></div>
+      <SectionBackdrop variant="hero" />
 
       <div className="relative z-10 max-w-7xl mx-auto text-center">
         {/* Top Startup & Location Pill */}

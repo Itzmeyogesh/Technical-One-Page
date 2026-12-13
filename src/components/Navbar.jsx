@@ -7,7 +7,9 @@ import {
   Users,
   MessageSquareQuote,
   Mail,
+  BadgeCheck,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function Navbar() {
   const navLinks = [
@@ -51,14 +53,22 @@ export default function Navbar() {
       href: "#contact",
       icon: Mail,
     },
+    {
+      name: "Verify Certificate",
+      href: "/verify",
+      icon: BadgeCheck,
+      route: true,
+    },
   ];
 
   return (
-    <nav className="fixed top-4 md:top-6 left-1/2 -translate-x-1/2 z-50">
+    <nav aria-label="Primary navigation" className="fixed top-4 md:top-6 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-1.5rem)]">
       <div
         className="
-          flex items-center gap-1.5 sm:gap-2 md:gap-3
-          px-3 py-2 sm:px-4 sm:py-2.5 md:px-5 md:py-3
+          nav-dock
+          flex items-center gap-0.5 sm:gap-1.5 md:gap-3 overflow-x-auto
+          max-w-full
+          px-1.5 py-1.5 sm:px-3 sm:py-2 md:px-5 md:py-3
           rounded-full
           border border-white/10
           bg-black/60
@@ -69,16 +79,17 @@ export default function Navbar() {
         {navLinks.map((link) => {
           const Icon = link.icon;
 
+          const LinkComponent = link.route ? Link : "a";
           return (
-            <a
+            <LinkComponent
               key={link.name}
-              href={link.href}
+              {...(link.route ? { to: link.href } : { href: link.href })}
               aria-label={link.name}
               className="group relative flex-shrink-0"
             >
               <div
                 className="
-                  w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12
+                  w-7 h-7 sm:w-9 sm:h-9 md:w-12 md:h-12
                   rounded-full
                   flex items-center justify-center
                   border border-white/10
@@ -93,7 +104,7 @@ export default function Navbar() {
               >
                 <Icon
                   className="
-                    w-4 h-4 sm:w-4.5 sm:h-4.5 md:w-5 md:h-5
+                    w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5
                     text-gray-300
                     group-hover:text-cyan-400
                     transition-colors
@@ -131,7 +142,7 @@ export default function Navbar() {
               >
                 {link.name}
               </span>
-            </a>
+            </LinkComponent>
           );
         })}
       </div>

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Building2, Sparkles, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import SectionBackdrop from "../components/SectionBackdrop";
 
 export default function Clients() {
   // Row 1: Client Organizations & Project Collaborations
@@ -31,7 +32,7 @@ export default function Clients() {
   return (
     <section
       id="clients"
-      className="relative py-28 overflow-hidden bg-[#060913]"
+      className="site-section py-28 overflow-hidden"
     >
       {/* Inline keyframes for seamless marquee scrolling */}
       <style>{`
@@ -67,17 +68,7 @@ export default function Clients() {
         }
       `}</style>
 
-      {/* Ambient Tech Grid & Radial Glows */}
-      <div
-        className="absolute inset-0 opacity-[0.04] pointer-events-none"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, #38bdf8 1px, transparent 1px), linear-gradient(to bottom, #38bdf8 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-        }}
-      />
-      <div className="absolute top-1/4 left-1/4 w-[420px] h-[420px] bg-cyan-500/10 blur-[160px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[420px] h-[420px] bg-indigo-600/10 blur-[160px] rounded-full pointer-events-none" />
+      <SectionBackdrop variant="blue" />
 
       {/* Section Header */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 text-center mb-16">
@@ -89,7 +80,7 @@ export default function Clients() {
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-400/20 bg-cyan-500/5 text-cyan-400 text-xs font-semibold tracking-[3px] uppercase mb-6"
         >
           <Sparkles size={14} />
-          Clients & Industry Network
+          Alumni & Mentor Network
         </motion.div>
 
         <motion.h2
@@ -99,10 +90,7 @@ export default function Clients() {
           viewport={{ once: true }}
           className="text-4xl md:text-6xl font-black tracking-tight text-white"
         >
-          Trusted by Growing{" "}
-          <span className="bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-500 bg-clip-text text-transparent">
-            Tech Enterprises
-          </span>
+          Where Our Alumni &amp; Mentors Have Worked
         </motion.h2>
 
         <motion.p
@@ -112,16 +100,15 @@ export default function Clients() {
           viewport={{ once: true }}
           className="text-gray-400 max-w-2xl mx-auto mt-5 text-base md:text-lg leading-relaxed"
         >
-          From delivering custom software, web platforms, and AI solutions to
-          placing skilled engineering talent across leading organizations.
+          Alumni and mentors have worked across these organizations. Their career paths reflect individual experience and do not imply a client, hiring, or partnership relationship with Technical One.
         </motion.p>
       </div>
 
       {/* Dual-Track Infinite Marquee */}
       <div className="relative z-10 marquee-wrapper space-y-6">
         {/* Left & Right Edge Fade Masks */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-24 md:w-44 bg-gradient-to-r from-[#060913] to-transparent z-20" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-24 md:w-44 bg-gradient-to-l from-[#060913] to-transparent z-20" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-16 bg-gradient-to-r from-[#090d16] to-transparent sm:w-24 md:w-44" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-16 bg-gradient-to-l from-[#090d16] to-transparent sm:w-24 md:w-44" />
 
         {/* Row 1: Leftward Scroll */}
         <div className="overflow-hidden">
