@@ -171,7 +171,7 @@ export default function ContactForm({ selectedTrack = "" }) {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-400 py-4 text-base font-bold text-slate-950 shadow-[0_16px_38px_rgba(34,211,238,0.18)] transition hover:-translate-y-0.5 hover:shadow-[0_20px_48px_rgba(34,211,238,0.25)] active:translate-y-0 disabled:cursor-wait disabled:opacity-50"
+        className="mx-auto flex min-h-12 w-full max-w-sm items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-400 px-5 py-3 text-sm font-bold text-slate-950 shadow-[0_12px_30px_rgba(34,211,238,0.16)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(34,211,238,0.22)] active:translate-y-0 disabled:cursor-wait disabled:opacity-50"
       >
         {status === "loading" ? (
           <>

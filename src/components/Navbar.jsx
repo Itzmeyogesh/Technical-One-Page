@@ -17,47 +17,74 @@ export default function Navbar() {
       name: "Home",
       href: "#home",
       icon: Home,
+      iconClass: "text-cyan-200",
+      surfaceClass: "border-cyan-200/20 bg-cyan-300/[0.08]",
+      hoverClass: "hover:border-cyan-200/50 hover:bg-cyan-300/[0.15]",
     },
     {
       name: "Clients",
       href: "#clients",
       icon: Building2,
+      iconClass: "text-sky-200",
+      surfaceClass: "border-sky-200/20 bg-sky-300/[0.08]",
+      hoverClass: "hover:border-sky-200/50 hover:bg-sky-300/[0.15]",
     },
     {
       name: "Internships",
       href: "#internships",
       icon: GraduationCap,
+      iconClass: "text-violet-200",
+      surfaceClass: "border-violet-200/20 bg-violet-300/[0.08]",
+      hoverClass: "hover:border-violet-200/50 hover:bg-violet-300/[0.15]",
     },
     {
       name: "Projects",
       href: "#projects",
       icon: FolderKanban,
+      iconClass: "text-blue-200",
+      surfaceClass: "border-blue-200/20 bg-blue-300/[0.08]",
+      hoverClass: "hover:border-blue-200/50 hover:bg-blue-300/[0.15]",
     },
     {
       name: "Timeline",
       href: "#timeline",
       icon: Clock3,
+      iconClass: "text-amber-200",
+      surfaceClass: "border-amber-200/20 bg-amber-300/[0.07]",
+      hoverClass: "hover:border-amber-200/50 hover:bg-amber-300/[0.14]",
     },
     {
       name: "Data Head",
       href: "#leadership",
       icon: Users,
+      iconClass: "text-indigo-200",
+      surfaceClass: "border-indigo-200/20 bg-indigo-300/[0.08]",
+      hoverClass: "hover:border-indigo-200/50 hover:bg-indigo-300/[0.15]",
     },
     {
       name: "Testimonials",
       href: "#testimonials",
       icon: MessageSquareQuote,
+      iconClass: "text-fuchsia-200",
+      surfaceClass: "border-fuchsia-200/20 bg-fuchsia-300/[0.08]",
+      hoverClass: "hover:border-fuchsia-200/50 hover:bg-fuchsia-300/[0.15]",
     },
     {
       name: "Contact",
       href: "#contact",
       icon: Mail,
+      iconClass: "text-teal-200",
+      surfaceClass: "border-teal-200/20 bg-teal-300/[0.08]",
+      hoverClass: "hover:border-teal-200/50 hover:bg-teal-300/[0.15]",
     },
     {
       name: "Verify Certificate",
       href: "/verify",
       icon: BadgeCheck,
       route: true,
+      iconClass: "text-emerald-200",
+      surfaceClass: "border-emerald-200/20 bg-emerald-300/[0.08]",
+      hoverClass: "hover:border-emerald-200/50 hover:bg-emerald-300/[0.15]",
     },
   ];
 
@@ -78,9 +105,9 @@ export default function Navbar() {
           px-1 py-1 sm:gap-1 sm:px-2 sm:py-2
           rounded-full
           border border-white/15
-          bg-slate-950/75
+          bg-gradient-to-r from-slate-950/90 via-indigo-950/85 to-slate-950/90
           backdrop-blur-2xl
-          shadow-[0_12px_40px_rgba(2,6,23,0.55),0_0_30px_rgba(34,211,238,0.12)]
+          shadow-[0_12px_40px_rgba(2,6,23,0.55),0_0_30px_rgba(34,211,238,0.12),0_0_38px_rgba(139,92,246,0.1)]
         "
       >
         {navLinks.map((link, index) => {
@@ -97,30 +124,16 @@ export default function Navbar() {
               key={link.name}
               {...(link.route ? { to: link.href } : { href: link.href })}
               aria-label={link.name}
-              className="group relative flex flex-shrink-0 items-center gap-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 xl:px-1.5"
+              className="group relative flex flex-shrink-0 items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
             >
               <div
-                className="
-                  flex h-7 w-7 items-center justify-center
-                  sm:h-9 sm:w-9 md:h-10 md:w-10
-                  rounded-full
-                  border border-white/10
-                  bg-white/5
-                  transition duration-200
-                  hover:scale-[1.03] hover:border-cyan-300/50 hover:bg-cyan-300/10
-                  active:scale-95
-                "
+                className={`flex h-7 w-7 items-center justify-center rounded-full border transition duration-200 sm:h-9 sm:w-9 md:h-10 md:w-10 ${link.surfaceClass} ${link.hoverClass} group-hover:scale-[1.04] group-active:scale-95`}
               >
                 <Icon
-                  className="
-                    h-4 w-4 shrink-0 text-slate-300 transition-colors
-                    group-hover:text-cyan-200
-                  "
+                  aria-hidden="true"
+                  className={`h-4 w-4 shrink-0 transition-transform group-hover:scale-110 ${link.iconClass}`}
                 />
               </div>
-              <span className="hidden whitespace-nowrap text-xs font-medium text-slate-300 transition-colors group-hover:text-cyan-100 xl:inline">
-                {link.name}
-              </span>
 
               {/* Tooltip */}
               <span
@@ -149,7 +162,6 @@ export default function Navbar() {
                   duration-200
                   pointer-events-none
                   z-50
-                  xl:hidden
                 `}
               >
                 {link.name}
