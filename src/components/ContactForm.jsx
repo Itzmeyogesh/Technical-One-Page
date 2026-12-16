@@ -12,6 +12,9 @@ import {
 } from "lucide-react";
 import { tracksData } from "../data/tracksData";
 
+const inputClassName =
+  "w-full rounded-2xl border border-white/10 bg-white/[0.04] py-3.5 pl-12 pr-4 text-sm text-white placeholder:text-slate-500 transition focus:border-cyan-300/50 focus:bg-white/[0.06] focus:outline-none focus:ring-2 focus:ring-cyan-300/10";
+
 export default function ContactForm({ selectedTrack = "" }) {
   const [status, setStatus] = useState("idle"); // idle | loading | success | error
   const [domain, setDomain] = useState(selectedTrack);
@@ -48,155 +51,66 @@ export default function ContactForm({ selectedTrack = "" }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="
-      glass
-      rounded-[36px]
-      p-10
-      space-y-6
-      "
+      aria-busy={status === "loading"}
+      className="glass space-y-5 rounded-[2rem] p-6 sm:p-8"
     >
       <div>
-        <h3 className="text-3xl font-bold mb-3">
-          Apply For Internship
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">
+          Take the next step
+        </p>
+        <h3 className="mt-3 text-2xl font-bold text-white sm:text-3xl">
+          Apply for an internship
         </h3>
-
-        <p className="text-gray-400">
-          Fill out the form below and our team will get in touch with you.
+        <p className="mt-2 text-sm leading-6 text-slate-400">
+          Share a few details and our team will be in touch.
         </p>
       </div>
 
       {/* Name */}
-      <div className="relative">
-        <User
-          size={18}
-          className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-        />
-        <input
-          type="text"
-          name="name"
-          placeholder="Full Name"
-          required
-          className="
-          w-full
-          bg-white/5
-          border
-          border-white/10
-          rounded-2xl
-          py-4
-          pl-12
-          pr-4
-          text-white
-          outline-none
-          focus:border-cyan-500
-          transition
-          "
-        />
-      </div>
+      <label className="block">
+        <span className="mb-2 block text-xs font-semibold text-slate-300">Full name</span>
+        <span className="relative block">
+          <User size={18} aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+          <input type="text" name="name" autoComplete="name" placeholder="Your name" required className={inputClassName} />
+        </span>
+      </label>
 
       {/* Email */}
-      <div className="relative">
-        <Mail
-          size={18}
-          className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-        />
-        <input
-          type="email"
-          name="email"
-          placeholder="Email Address"
-          required
-          className="
-          w-full
-          bg-white/5
-          border
-          border-white/10
-          rounded-2xl
-          py-4
-          pl-12
-          pr-4
-          text-white
-          outline-none
-          focus:border-cyan-500
-          transition
-          "
-        />
-      </div>
+      <label className="block">
+        <span className="mb-2 block text-xs font-semibold text-slate-300">Email address</span>
+        <span className="relative block">
+          <Mail size={18} aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+          <input type="email" name="email" autoComplete="email" placeholder="you@example.com" required className={inputClassName} />
+        </span>
+      </label>
 
       {/* Phone */}
-      <div className="relative">
-        <Phone
-          size={18}
-          className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-        />
-        <input
-          type="tel"
-          name="phone"
-          placeholder="Mobile Number"
-          required
-          className="
-          w-full
-          bg-white/5
-          border
-          border-white/10
-          rounded-2xl
-          py-4
-          pl-12
-          pr-4
-          text-white
-          outline-none
-          focus:border-cyan-500
-          transition
-          "
-        />
-      </div>
+      <label className="block">
+        <span className="mb-2 block text-xs font-semibold text-slate-300">Mobile number</span>
+        <span className="relative block">
+          <Phone size={18} aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+          <input type="tel" name="phone" autoComplete="tel" placeholder="Your phone number" required className={inputClassName} />
+        </span>
+      </label>
 
       {/* College */}
-      <div className="relative">
-        <GraduationCap
-          size={18}
-          className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-        />
-        <input
-          type="text"
-          name="college"
-          placeholder="College / University"
-          required
-          className="
-          w-full
-          bg-white/5
-          border
-          border-white/10
-          rounded-2xl
-          py-4
-          pl-12
-          pr-4
-          text-white
-          outline-none
-          focus:border-cyan-500
-          transition
-          "
-        />
-      </div>
+      <label className="block">
+        <span className="mb-2 block text-xs font-semibold text-slate-300">College or university</span>
+        <span className="relative block">
+          <GraduationCap size={18} aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+          <input type="text" name="college" autoComplete="organization" placeholder="Your college or university" required className={inputClassName} />
+        </span>
+      </label>
 
       {/* Domain */}
-      <div>
+      <label className="block">
+        <span className="mb-2 block text-xs font-semibold text-slate-300">Internship domain</span>
         <select
           name="domain"
           required
           value={domain}
           onChange={(event) => setDomain(event.target.value)}
-          className="
-          w-full
-          bg-[#0f172a]
-          border
-          border-white/10
-          rounded-2xl
-          py-4
-          px-4
-          text-white
-          outline-none
-          focus:border-cyan-500
-          transition
-          "
+          className="w-full rounded-2xl border border-white/10 bg-slate-900 px-4 py-3.5 text-sm text-white transition focus:border-cyan-300/50 focus:outline-none focus:ring-2 focus:ring-cyan-300/10"
         >
           <option value="" className="bg-slate-900 text-gray-400">
             Select Internship Domain
@@ -207,73 +121,47 @@ export default function ContactForm({ selectedTrack = "" }) {
             </option>
           ))}
         </select>
-      </div>
+      </label>
 
       {/* Resume Drive Link */}
-      <div className="space-y-1">
+      <label className="block space-y-2">
+        <span className="block text-xs font-semibold text-slate-300">Resume or portfolio link</span>
         <div className="relative">
-          <Link
-            size={18}
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-          />
+          <Link size={18} aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="url"
             name="resume_link"
-            placeholder="Resume Link (Google Drive / Portfolio / LinkedIn)"
+            placeholder="https://..."
             required
-            className="
-            w-full
-            bg-white/5
-            border
-            border-white/10
-            rounded-2xl
-            py-4
-            pl-12
-            pr-4
-            text-white
-            outline-none
-            focus:border-cyan-500
-            transition
-            "
+            className={inputClassName}
           />
         </div>
-        <p className="text-xs text-gray-400 pl-2">
-          * Drive लिंकची ॲक्सेस 'Anyone with the link can view' असल्याची खात्री करा.
+        <p className="pl-1 text-xs leading-5 text-slate-500">
+          For Google Drive links, allow anyone with the link to view.
         </p>
-      </div>
+      </label>
 
       {/* Message */}
-      <div>
+      <label className="block">
+        <span className="mb-2 block text-xs font-semibold text-slate-300">A little about you <span className="font-normal text-slate-500">(optional)</span></span>
         <textarea
           name="message"
+          placeholder="What are you hoping to learn?"
           rows="4"
-          placeholder="Tell us about yourself..."
-          className="
-          w-full
-          bg-white/5
-          border
-          border-white/10
-          rounded-2xl
-          p-4
-          resize-none
-          text-white
-          outline-none
-          focus:border-cyan-500
-          transition
-          "
+          className="w-full resize-y rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-sm text-white placeholder:text-slate-500 transition focus:border-cyan-300/50 focus:bg-white/[0.06] focus:outline-none focus:ring-2 focus:ring-cyan-300/10"
         />
-      </div>
+      </label>
 
       {/* Status Messages */}
       {status === "success" && (
-        <div className="flex items-center gap-2 text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 p-4 rounded-xl text-sm">
+        <div role="status" className="flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm text-emerald-300">
           <CheckCircle2 size={18} />
           <span>Application submitted successfully! We will get in touch soon.</span>
         </div>
       )}
 
       {status === "error" && (
-        <div className="flex items-center gap-2 text-rose-400 bg-rose-500/10 border border-rose-500/20 p-4 rounded-xl text-sm">
+        <div role="alert" className="flex items-center gap-2 rounded-xl border border-rose-500/20 bg-rose-500/10 p-4 text-sm text-rose-300">
           <AlertCircle size={18} />
           <span>Something went wrong. Please check your details and try again.</span>
         </div>
@@ -283,28 +171,7 @@ export default function ContactForm({ selectedTrack = "" }) {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="
-        w-full
-        py-4
-        rounded-2xl
-        font-semibold
-        text-lg
-        flex
-        items-center
-        justify-center
-        gap-3
-        bg-gradient-to-r
-        from-cyan-500
-        via-blue-500
-        to-purple-600
-        hover:scale-[1.02]
-        active:scale-[0.98]
-        disabled:opacity-50
-        disabled:hover:scale-100
-        transition-all
-        duration-300
-        shadow-[0_0_30px_rgba(34,211,238,0.3)]
-        "
+        className="inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-400 py-4 text-base font-bold text-slate-950 shadow-[0_16px_38px_rgba(34,211,238,0.18)] transition hover:-translate-y-0.5 hover:shadow-[0_20px_48px_rgba(34,211,238,0.25)] active:translate-y-0 disabled:cursor-wait disabled:opacity-50"
       >
         {status === "loading" ? (
           <>

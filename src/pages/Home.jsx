@@ -25,23 +25,25 @@ export default function Home() {
     <div className="bg-grid min-h-screen text-white">
       <Navbar />
 
-      <Hero />
+      <main id="main-content">
+        <Hero />
 
-      <MetricStrip />
+        <MetricStrip />
 
-      <Clients />
+        <Clients />
 
-      <Internships onApplyTrack={applyForTrack} />
+        <Internships onApplyTrack={applyForTrack} />
 
-      <Timeline />
+        <Timeline />
 
-      <Projects />
+        <Projects />
 
-      <DataHead />
+        <DataHead />
 
-      <Testimonials />
+        <Testimonials />
 
-      <Contact selectedTrack={selectedTrack} />
+        <Contact selectedTrack={selectedTrack} />
+      </main>
 
       <Footer />
     </div>

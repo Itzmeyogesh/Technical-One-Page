@@ -23,22 +23,24 @@ export default function MetricStrip() {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.25 });
 
   return (
-    <section ref={ref} aria-label="Technical One milestones" className="site-section px-6 pb-12">
+    <section ref={ref} aria-label="Technical One milestones" className="site-section px-6 pb-16 sm:pb-20">
       <SectionBackdrop variant="cyan" />
-      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-2 gap-3 overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/45 p-3 shadow-[0_30px_90px_rgba(2,6,23,0.28)] backdrop-blur-xl md:grid-cols-4 md:gap-0 md:p-4">
         {metrics.map(({ value, suffix, label, icon: Icon }, index) => (
           <motion.div
             key={label}
             initial={{ opacity: 0, y: 18 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.45, delay: index * 0.08 }}
-            className="glass relative overflow-hidden rounded-2xl p-5 sm:p-7"
+            className={`relative overflow-hidden rounded-2xl p-5 sm:p-7 ${index < metrics.length - 1 ? "md:border-r md:border-white/[0.08]" : ""}`}
           >
-            <Icon className="mb-4 text-cyan-300" size={20} />
-            <p className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-200/10 bg-cyan-300/[0.07] text-cyan-200">
+              <Icon size={19} aria-hidden="true" />
+            </span>
+            <p className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
               {inView ? <AnimatedMetric value={value} /> : "0"}{suffix}
             </p>
-            <p className="mt-2 text-xs leading-5 text-slate-400 sm:text-sm">{label}</p>
+            <p className="mt-2 text-xs font-medium leading-5 text-slate-400 sm:text-sm">{label}</p>
           </motion.div>
         ))}
       </div>

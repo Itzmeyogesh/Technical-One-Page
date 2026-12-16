@@ -36,154 +36,49 @@ export default function Timeline() {
   ];
 
   return (
-    <section
-      id="timeline"
-      className="site-section py-32 px-6 overflow-hidden"
-    >
+    <section id="timeline" className="site-section overflow-hidden px-6 py-24 sm:py-32">
       <SectionBackdrop variant="violet" />
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Heading */}
-
-        <div className="text-center mb-24">
-          <span className="section-tag">
-            INTERNSHIP PROCESS
-          </span>
-
-          <h2 className="section-title">
-            How It Works
-          </h2>
-
+      <div className="relative z-10 mx-auto max-w-7xl">
+        <div className="mb-14 text-center sm:mb-20">
+          <span className="section-tag">Your journey</span>
+          <h2 className="section-title">From application to <span className="gradient-text">achievement</span></h2>
           <p className="section-description">
-            A simple process designed to help students
-            gain industry experience quickly and efficiently.
+            A clear, guided path from choosing your track to showcasing what you have built.
           </p>
         </div>
 
-        {/* Timeline */}
-
         <div className="relative">
-          {/* Center Line */}
-
-          <div
-            className="
-            hidden
-            md:block
-            absolute
-            left-1/2
-            top-0
-            bottom-0
-            w-1
-            bg-gradient-to-b
-            from-cyan-500
-            via-blue-500
-            to-purple-600
-            -translate-x-1/2
-            rounded-full
-            "
-          />
-
-          <div className="space-y-16">
+          <div aria-hidden="true" className="absolute left-[12%] right-[12%] top-10 hidden h-px bg-gradient-to-r from-cyan-300/10 via-cyan-300/35 to-indigo-300/10 lg:block" />
+          <ol className="relative grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, index) => (
-              <motion.div
-                key={index}
-                initial={{
-                  opacity: 0,
-                  y: 50,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                transition={{
-                  duration: 0.6,
-                  delay: index * 0.15,
-                }}
-                viewport={{
-                  once: true,
-                }}
-                className={`
-                  flex
-                  items-center
-                  ${
-                    index % 2 === 0
-                      ? "md:flex-row"
-                      : "md:flex-row-reverse"
-                  }
-                  flex-col
-                  gap-8
-                `}
+              <motion.li
+                key={step.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
+                viewport={{ once: true, amount: 0.2 }}
+                className="glass group relative rounded-3xl p-6 transition-colors duration-300 hover:border-cyan-200/25 sm:p-7"
               >
-                {/* Card */}
-
-                <div
-                  className="
-                  glass
-                  rounded-3xl
-                  p-8
-                  md:w-[45%]
-                  "
-                >
-                  <h3 className="text-2xl font-bold mb-4">
-                    {step.title}
-                  </h3>
-
-                  <p className="text-gray-300 leading-8">
-                    {step.description}
-                  </p>
+                <div className="relative z-10 mb-7 flex items-center justify-between">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-200/15 bg-gradient-to-br from-cyan-300/15 to-indigo-400/10 text-cyan-100 shadow-[0_0_28px_rgba(34,211,238,0.1)]">
+                    {step.icon}
+                  </span>
+                  <span className="font-mono text-sm font-bold tracking-widest text-slate-500">0{index + 1}</span>
                 </div>
-
-                {/* Icon */}
-
-                <div
-                  className="
-                  w-20
-                  h-20
-                  rounded-full
-                  bg-gradient-to-r
-                  from-cyan-500
-                  via-blue-500
-                  to-purple-600
-                  flex
-                  items-center
-                  justify-center
-                  shadow-[0_0_30px_rgba(34,211,238,0.3)]
-                  z-10
-                  "
-                >
-                  {step.icon}
-                </div>
-
-                {/* Empty Spacer */}
-
-                <div className="hidden md:block md:w-[45%]" />
-              </motion.div>
+                <h3 className="text-xl font-bold text-white">{step.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-400">{step.description}</p>
+              </motion.li>
             ))}
-          </div>
+          </ol>
         </div>
 
-        {/* Bottom CTA */}
-
-        <div className="text-center mt-24">
+        <div className="mt-12 flex justify-center">
           <a
             href="#contact"
-            className="
-            inline-block
-            px-10
-            py-4
-            rounded-full
-            bg-gradient-to-r
-            from-cyan-500
-            via-blue-500
-            to-purple-600
-            font-semibold
-            hover:scale-105
-            transition-all
-            duration-300
-            shadow-[0_0_30px_rgba(34,211,238,0.25)]
-            "
+            className="inline-flex items-center gap-2 rounded-full bg-cyan-300 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-[0_12px_35px_rgba(34,211,238,0.16)] transition hover:-translate-y-0.5 hover:bg-cyan-200"
           >
-            Start Your Journey
+            Start your journey <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>

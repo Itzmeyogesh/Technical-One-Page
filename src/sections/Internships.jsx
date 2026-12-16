@@ -5,6 +5,14 @@ import SectionBackdrop from "../components/SectionBackdrop";
 import SpotlightCard from "../components/SpotlightCard";
 import { tracksData } from "../data/tracksData";
 
+const trackVisuals = [
+  "from-cyan-400/25 via-sky-500/10 to-blue-500/20",
+  "from-amber-300/20 via-orange-400/10 to-rose-500/20",
+  "from-violet-400/25 via-indigo-500/10 to-blue-500/20",
+  "from-emerald-300/20 via-teal-400/10 to-cyan-500/20",
+  "from-fuchsia-400/20 via-purple-500/10 to-indigo-500/20",
+];
+
 export default function Internships({ onApplyTrack }) {
   const [activeTrack, setActiveTrack] = useState(null);
 
@@ -36,14 +44,19 @@ export default function Internships({ onApplyTrack }) {
                   whileHover={{ y: -5 }}
                   className="flex flex-col rounded-3xl p-6 sm:p-7"
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.08] text-cyan-200">
-                      <Icon size={24} />
+                  <div className={`relative mb-6 flex h-32 items-end justify-between overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br p-4 ${trackVisuals[index % trackVisuals.length]}`}>
+                    <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:26px_26px] opacity-40" />
+                    <div aria-hidden="true" className="absolute -right-8 -top-14 h-40 w-40 rounded-full border border-white/10 bg-white/[0.04] shadow-[0_0_60px_rgba(255,255,255,0.08)]" />
+                    <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-slate-950/40 text-white shadow-xl backdrop-blur-md">
+                      <Icon size={28} aria-hidden="true" />
                     </span>
-                    <span className="rounded-full border border-emerald-300/20 bg-emerald-300/[0.08] px-3 py-1.5 text-[11px] font-medium text-emerald-200">
-                      {track.cohort}
+                    <span className="relative z-10 rounded-full border border-white/15 bg-slate-950/45 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/85 backdrop-blur-md">
+                      Track 0{index + 1}
                     </span>
                   </div>
+                  <span className="w-fit rounded-full border border-emerald-300/20 bg-emerald-300/[0.08] px-3 py-1.5 text-[11px] font-medium text-emerald-200">
+                    {track.cohort}
+                  </span>
                   <h3 className="mt-6 text-xl font-bold text-white">{track.title}</h3>
                   <p className="mt-3 min-h-[72px] text-sm leading-6 text-slate-400">{track.description}</p>
                   <div className="mt-4 flex flex-wrap gap-2">

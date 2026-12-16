@@ -75,6 +75,13 @@ const projects = [
   },
 ];
 
+const projectVisuals = [
+  "from-cyan-400/20 via-blue-500/10 to-violet-500/20",
+  "from-emerald-300/20 via-teal-500/10 to-cyan-500/20",
+  "from-amber-300/20 via-orange-500/10 to-rose-500/20",
+  "from-indigo-400/25 via-violet-500/10 to-fuchsia-500/20",
+];
+
 export default function Projects() {
   const [activeProject, setActiveProject] = useState(null);
 
@@ -118,6 +125,16 @@ export default function Projects() {
                   onClick={() => setActiveProject(project)}
                   className="group rounded-3xl p-6 text-left sm:p-8"
                 >
+                  <div className={`relative mb-7 flex h-36 items-end justify-between overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br p-5 ${projectVisuals[index % projectVisuals.length]}`}>
+                    <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:28px_28px] opacity-35" />
+                    <div aria-hidden="true" className="absolute -right-10 -top-16 h-48 w-48 rounded-full border border-white/10 bg-white/[0.04] shadow-[0_0_80px_rgba(255,255,255,0.08)]" />
+                    <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-slate-950/40 text-white shadow-lg backdrop-blur-md">
+                      <Icon size={28} aria-hidden="true" />
+                    </span>
+                    <span className="relative z-10 rounded-full border border-white/15 bg-slate-950/45 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/85 backdrop-blur-md">
+                      Project showcase
+                    </span>
+                  </div>
                   <div className="flex items-start justify-between gap-5">
                     <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.08] text-cyan-200">
                       <Icon size={24} />

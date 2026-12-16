@@ -12,25 +12,13 @@ export default function Footer() {
     <footer className="site-section overflow-hidden border-t border-white/10">
       <SectionBackdrop variant="indigo" />
 
-      <div className="max-w-7xl mx-auto px-6 py-16 relative z-10">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 py-16">
         {/* Main Footer */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-5">
-              <div
-                className="
-                w-12
-                h-12
-                rounded-2xl
-                bg-gradient-to-r
-                from-cyan-500
-                to-purple-600
-                flex
-                items-center
-                justify-center
-                "
-              >
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-200/20 bg-gradient-to-br from-cyan-300/20 to-indigo-500/30 text-cyan-100 shadow-[0_8px_24px_rgba(34,211,238,0.12)]">
                 <GraduationCap size={24} />
               </div>
 
@@ -70,7 +58,7 @@ export default function Footer() {
 
               <li>
                 <a
-                  href="#about"
+                  href="#leadership"
                   className="hover:text-cyan-400 transition"
                 >
                   About
@@ -124,16 +112,16 @@ export default function Footer() {
             </h4>
 
             <div className="space-y-4">
-              <div className="flex gap-3">
+              <a href="mailto:hr@technical-one.com" className="group flex gap-3 text-gray-400 transition hover:text-cyan-200">
                 <Mail
                   size={18}
-                  className="text-cyan-400 mt-1"
+                  className="mt-1 shrink-0 text-cyan-400"
                 />
 
-                <span className="text-gray-400">
+                <span>
                   hr@technical-one.com
                 </span>
-              </div>
+              </a>
 
               <div className="flex gap-3">
                 <MapPin

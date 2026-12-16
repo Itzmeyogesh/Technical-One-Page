@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
-import { Building2, Sparkles, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 import SectionBackdrop from "../components/SectionBackdrop";
 
 export default function Clients() {
-  // Row 1: Client Organizations & Project Collaborations
+  // Names reflect alumni and mentor career histories, not client endorsements.
   const clients = [
     { name: "Tech Jose", sector: "AI & Enterprise Solutions" },
     { name: "Clogic Softech", sector: "Software Engineering" },
@@ -16,7 +16,6 @@ export default function Clients() {
     { name: "Zendesk", sector: "Customer Experience & SaaS" },
   ];
 
-  // Row 2: Hiring Network & Ecosystem Companies
   const ecosystemPartners = [
     { name: "Microsoft", sector: "Cloud, AI & Enterprise Software" },
     { name: "Meta", sector: "Social Platforms & AI Research" },
@@ -80,7 +79,7 @@ export default function Clients() {
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-400/20 bg-cyan-500/5 text-cyan-400 text-xs font-semibold tracking-[3px] uppercase mb-6"
         >
           <Sparkles size={14} />
-          Alumni & Mentor Network
+          Career paths across industries
         </motion.div>
 
         <motion.h2
@@ -88,9 +87,9 @@ export default function Clients() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
           viewport={{ once: true }}
-          className="text-4xl md:text-6xl font-black tracking-tight text-white"
+          className="section-title"
         >
-          Where Our Alumni &amp; Mentors Have Worked
+          Experience across <span className="gradient-text">the tech ecosystem</span>
         </motion.h2>
 
         <motion.p
@@ -100,7 +99,7 @@ export default function Clients() {
           viewport={{ once: true }}
           className="text-gray-400 max-w-2xl mx-auto mt-5 text-base md:text-lg leading-relaxed"
         >
-          Alumni and mentors have worked across these organizations. Their career paths reflect individual experience and do not imply a client, hiring, or partnership relationship with Technical One.
+          Alumni and mentors bring experience from a range of organizations and industries. These career histories are individual and do not imply a client, hiring, or partnership relationship with Technical One.
         </motion.p>
       </div>
 
@@ -114,10 +113,14 @@ export default function Clients() {
         <div className="overflow-hidden">
           <div className="animate-marquee-left">
             {[...clients, ...clients].map((client, index) => (
-              <div key={`row1-${index}`} className="pr-6">
-                <div className="group flex items-center gap-4 px-7 py-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-cyan-400/50 hover:bg-white/[0.06] transition-all duration-300 min-w-[270px]">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border border-cyan-400/20 flex items-center justify-center text-cyan-400 group-hover:scale-105 transition-transform shrink-0">
-                    <Building2 size={22} />
+              <div
+                key={`row1-${index}`}
+                aria-hidden={index >= clients.length}
+                className="pr-6"
+              >
+                <div className="group flex min-w-[270px] items-center gap-4 rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.05] to-white/[0.015] px-6 py-5 transition-all duration-300 hover:border-cyan-300/35 hover:bg-cyan-300/[0.04]">
+                  <div aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-300/[0.08] text-sm font-bold tracking-wide text-cyan-100 transition-transform group-hover:scale-105">
+                    {client.name.split(/[\s&]+/).filter(Boolean).map((part) => part[0]).join("").slice(0, 2)}
                   </div>
                   <div>
                     <h4 className="text-white font-bold text-lg tracking-tight group-hover:text-cyan-300 transition-colors">
@@ -138,10 +141,14 @@ export default function Clients() {
           <div className="animate-marquee-right">
             {[...ecosystemPartners, ...ecosystemPartners].map(
               (partner, index) => (
-                <div key={`row2-${index}`} className="pr-6">
-                  <div className="group flex items-center gap-4 px-7 py-5 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-indigo-400/50 hover:bg-white/[0.05] transition-all duration-300 min-w-[270px]">
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 border border-indigo-400/20 flex items-center justify-center text-indigo-400 group-hover:scale-105 transition-transform shrink-0">
-                      <CheckCircle2 size={22} />
+                <div
+                  key={`row2-${index}`}
+                  aria-hidden={index >= ecosystemPartners.length}
+                  className="pr-6"
+                >
+                  <div className="group flex min-w-[270px] items-center gap-4 rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.04] to-white/[0.015] px-6 py-5 transition-all duration-300 hover:border-indigo-300/35 hover:bg-indigo-300/[0.04]">
+                    <div aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-indigo-300/20 bg-indigo-300/[0.08] text-sm font-bold tracking-wide text-indigo-100 transition-transform group-hover:scale-105">
+                      {partner.name.split(/[\s&]+/).filter(Boolean).map((part) => part[0]).join("").slice(0, 2)}
                     </div>
                     <div>
                       <h4 className="text-white font-bold text-lg tracking-tight group-hover:text-indigo-300 transition-colors">
@@ -170,8 +177,8 @@ export default function Clients() {
         >
           <div className="text-center md:text-left">
             <h3 className="text-2xl md:text-3xl font-extrabold text-white">
-              Looking for Custom Tech Solutions or{" "}
-              <span className="text-cyan-400">Pre-Trained Talent?</span>
+              Looking for a technology partner or{" "}
+              <span className="text-cyan-300">emerging talent?</span>
             </h3>
             <p className="text-gray-400 mt-2.5 max-w-xl text-sm md:text-base leading-relaxed">
               Partner with Technical One for end-to-end web, Java, AI/ML, and

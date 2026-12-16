@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Quote, Star, ChevronDown } from "lucide-react";
+import { Quote, ChevronDown } from "lucide-react";
 import SectionBackdrop from "../components/SectionBackdrop";
 
 export default function Testimonials() {
@@ -85,38 +85,46 @@ export default function Testimonials() {
             const isOpen = expandedIndex === index;
 
             return (
-              <motion.div
-                key={index}
+              <motion.article
+                key={item.name}
                 layout
                 onClick={() => toggleCard(index)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    toggleCard(index);
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+                aria-label={`${isOpen ? "Close" : "Read"} ${item.name}'s story`}
+                aria-expanded={isOpen}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
                 viewport={{ once: true }}
-                className={`glass rounded-[28px] p-6 relative overflow-hidden cursor-pointer border transition-colors ${
+                className={`glass w-full rounded-[28px] p-6 relative overflow-hidden text-left border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${
                   isOpen
                     ? "border-cyan-400/50 bg-white/[0.06]"
                     : "border-white/10 hover:border-cyan-400/30"
                 }`}
               >
-                {/* Minimized Header (Always Visible) */}
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <h4 className="font-bold text-lg text-white">
-                      {item.name}
-                    </h4>
-                    <p className="text-cyan-400 text-sm font-medium mt-0.5">
-                      {item.role}
-                    </p>
-                    <div className="flex gap-1 mt-2.5">
-                      {[...Array(5)].map((_, i) => (
-                        <Star
-                          key={i}
-                          size={14}
-                          fill="currentColor"
-                          className="text-yellow-400"
-                        />
-                      ))}
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex min-w-0 items-start gap-4">
+                    <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-cyan-200/15 bg-gradient-to-br from-cyan-300/15 to-indigo-400/10 text-sm font-bold text-cyan-100">
+                      {item.name.split(" ").map((part) => part[0]).join("").slice(0, 2)}
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="font-bold text-lg text-white">
+                        {item.name}
+                      </h3>
+                      <p className="text-cyan-300 text-sm font-medium mt-0.5">
+                        {item.role}
+                      </p>
+                      <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400">
+                        {isOpen ? "Close story" : "Read intern story"}
+                        <span aria-hidden="true" className="text-cyan-300">↗</span>
+                      </span>
                     </div>
                   </div>
 
@@ -134,6 +142,7 @@ export default function Testimonials() {
                   {isOpen && (
                     <motion.div
                       key="content"
+                      id={`intern-story-${index}`}
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
@@ -143,16 +152,17 @@ export default function Testimonials() {
                       <div className="pt-5 mt-5 border-t border-white/10">
                         <Quote
                           size={28}
+                          aria-hidden="true"
                           className="text-cyan-400/70 mb-3"
                         />
-                        <p className="text-gray-300 text-sm leading-7">
-                          "{item.review}"
-                        </p>
+                        <blockquote className="text-gray-300 text-sm leading-7">
+                          “{item.review}”
+                        </blockquote>
                       </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </motion.div>
+              </motion.article>
             );
           })}
         </div>

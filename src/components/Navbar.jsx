@@ -62,64 +62,73 @@ export default function Navbar() {
   ];
 
   return (
-    <nav aria-label="Primary navigation" className="fixed top-4 md:top-6 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-1.5rem)]">
+    <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-cyan-300 focus:px-4 focus:py-3 focus:font-semibold focus:text-slate-950"
+      >
+        Skip to content
+      </a>
+      <nav aria-label="Primary navigation" className="fixed left-1/2 top-4 z-50 max-w-[calc(100vw-1.5rem)] -translate-x-1/2 md:top-6">
       <div
         className="
           nav-dock
-          flex items-center gap-0.5 sm:gap-1.5 md:gap-3 overflow-x-auto
-          max-w-full
-          px-1.5 py-1.5 sm:px-3 sm:py-2 md:px-5 md:py-3
+          flex items-center justify-center gap-0.5
+          max-w-full overflow-x-auto
+          px-1 py-1 sm:gap-1 sm:px-2 sm:py-2
           rounded-full
-          border border-white/10
-          bg-black/60
+          border border-white/15
+          bg-slate-950/75
           backdrop-blur-2xl
-          shadow-[0_0_40px_rgba(34,211,238,0.20)]
+          shadow-[0_12px_40px_rgba(2,6,23,0.55),0_0_30px_rgba(34,211,238,0.12)]
         "
       >
-        {navLinks.map((link) => {
+        {navLinks.map((link, index) => {
           const Icon = link.icon;
-
+          const tooltipPosition =
+            index === 0
+              ? "left-0 translate-x-0"
+              : index === navLinks.length - 1
+                ? "left-auto right-0 translate-x-0"
+                : "left-1/2 -translate-x-1/2";
           const LinkComponent = link.route ? Link : "a";
           return (
             <LinkComponent
               key={link.name}
               {...(link.route ? { to: link.href } : { href: link.href })}
               aria-label={link.name}
-              className="group relative flex-shrink-0"
+              className="group relative flex flex-shrink-0 items-center gap-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 xl:px-1.5"
             >
               <div
                 className="
-                  w-7 h-7 sm:w-9 sm:h-9 md:w-12 md:h-12
+                  flex h-7 w-7 items-center justify-center
+                  sm:h-9 sm:w-9 md:h-10 md:w-10
                   rounded-full
-                  flex items-center justify-center
                   border border-white/10
                   bg-white/5
-                  hover:bg-cyan-500/10
-                  hover:border-cyan-400
-                  hover:scale-110
+                  transition duration-200
+                  hover:scale-[1.03] hover:border-cyan-300/50 hover:bg-cyan-300/10
                   active:scale-95
-                  transition-all
-                  duration-300
                 "
               >
                 <Icon
                   className="
-                    w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5
-                    text-gray-300
-                    group-hover:text-cyan-400
-                    transition-colors
+                    h-4 w-4 shrink-0 text-slate-300 transition-colors
+                    group-hover:text-cyan-200
                   "
                 />
               </div>
+              <span className="hidden whitespace-nowrap text-xs font-medium text-slate-300 transition-colors group-hover:text-cyan-100 xl:inline">
+                {link.name}
+              </span>
 
               {/* Tooltip */}
               <span
-                className="
+                className={`
                   absolute
                   top-full
-                  mt-3
-                  left-1/2
-                  -translate-x-1/2
+                  mt-2
+                  ${tooltipPosition}
                   px-3
                   py-1
                   rounded-lg
@@ -134,11 +143,14 @@ export default function Navbar() {
                   translate-y-1
                   group-hover:opacity-100
                   group-hover:translate-y-0
+                  group-focus-visible:opacity-100
+                  group-focus-visible:translate-y-0
                   transition-all
                   duration-200
                   pointer-events-none
                   z-50
-                "
+                  xl:hidden
+                `}
               >
                 {link.name}
               </span>
@@ -146,6 +158,7 @@ export default function Navbar() {
           );
         })}
       </div>
-    </nav>
+      </nav>
+    </>
   );
 }

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   GraduationCap,
@@ -17,6 +17,11 @@ import {
   Search,
   MapPin,
   Building2,
+  BarChart3,
+  Braces,
+  BrainCircuit,
+  Code2,
+  Sparkles,
 } from "lucide-react";
 import SectionBackdrop from "./SectionBackdrop";
 
@@ -25,6 +30,8 @@ export default function Hero() {
   const [selectedJobId, setSelectedJobId] = useState("TO-2026-09");
   const [selectedIntern, setSelectedIntern] = useState(null);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   // Office Premises & Floor Showcase (Swap local paths in /public/office/ when ready)
   const officeSlides = [
@@ -60,11 +67,24 @@ export default function Hero() {
 
   // Auto-advance office carousel every 4.5 seconds
   useEffect(() => {
+    if (prefersReducedMotion || isCarouselPaused) return undefined;
+
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % officeSlides.length);
     }, 4500);
     return () => clearInterval(timer);
-  }, [officeSlides.length]);
+  }, [officeSlides.length, prefersReducedMotion, isCarouselPaused]);
+
+  useEffect(() => {
+    if (!activeModal) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setActiveModal(null);
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [activeModal]);
 
   const nextSlide = () =>
     setCurrentSlide((prev) => (prev + 1) % officeSlides.length);
@@ -240,7 +260,9 @@ export default function Hero() {
 
       <SectionBackdrop variant="hero" />
 
-      <div className="relative z-10 max-w-7xl mx-auto text-center">
+      <div className="relative z-10 mx-auto w-full max-w-7xl">
+        <div className="grid items-center gap-8 md:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+        <div className="text-left">
         {/* Top Startup & Location Pill */}
         <motion.div
           initial={{ opacity: 0, y: -25 }}
@@ -249,7 +271,7 @@ export default function Hero() {
           className="
           inline-flex
           flex-wrap
-          justify-center
+          justify-start
           items-center
           gap-3
           glass
@@ -275,17 +297,18 @@ export default function Hero() {
           className="
           font-display
           text-white
-          text-5xl
-          sm:text-6xl
-          md:text-7xl
-          lg:text-[84px]
+          text-4xl
+          sm:text-5xl
+          md:text-5xl
+          lg:text-6xl
+          xl:text-7xl
           font-extrabold
           leading-[1.06]
           "
         >
-          Build Your Career With
+          Build your future
           <span className="block mt-3 bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-400 bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(56,189,248,0.28)]">
-            Technical One
+            with Technical One.
           </span>
         </motion.h1>
 
@@ -300,18 +323,17 @@ export default function Hero() {
           sm:text-lg
           md:text-xl
           max-w-3xl
-          mx-auto
+          mx-0
           mt-7
           leading-relaxed
           font-normal
           "
         >
-          Industry-driven Online &amp; Hybrid Internships in{" "}
+          Built for IT undergraduates and recent graduates, our online and hybrid internships in{" "}
           <span className="text-white font-semibold">
             Web Development, Java, AI / Machine Learning &amp; Power BI
           </span>
-          . Work on live client builds at our Pune workspace with expert
-          mentorship and verified placement support.
+          {" "}pair hands-on projects with mentor guidance, a portfolio-ready capstone, and career support.
         </motion.p>
 
         {/* Primary Action Buttons */}
@@ -319,7 +341,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.65 }}
-          className="mt-10 flex flex-wrap justify-center gap-4"
+          className="mt-10 flex flex-wrap justify-start gap-4"
         >
           <a
             href="#contact"
@@ -372,7 +394,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8 }}
-          className="mt-7 flex flex-wrap justify-center gap-4"
+          className="mt-7 flex flex-wrap justify-start gap-4"
         >
           {/* Option 1: Active Internship Details */}
           <button
@@ -439,6 +461,88 @@ export default function Hero() {
           </button>
         </motion.div>
 
+        </div>
+
+        <motion.aside
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.35 }}
+          aria-label="Current internship cohort"
+          className="relative mx-auto w-full max-w-xl overflow-hidden rounded-[2rem] border border-cyan-200/15 bg-slate-950/75 p-6 text-left shadow-[0_30px_100px_rgba(2,6,23,0.65)] backdrop-blur-2xl sm:p-8 md:max-w-none"
+        >
+          <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-cyan-400/15 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-indigo-500/15 blur-3xl" />
+          <div className="relative">
+            <div className="relative mb-6 h-36 overflow-hidden rounded-2xl border border-white/10 sm:h-40">
+              <img
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80"
+                alt="Students collaborating around a laptop"
+                fetchPriority="high"
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-950/25 to-transparent" />
+              <div className="absolute inset-y-0 left-0 flex flex-col justify-center px-5">
+                <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-cyan-200/20 bg-slate-950/45 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-100 backdrop-blur-sm">
+                  <Sparkles size={12} />
+                  Learn by doing
+                </span>
+                <p className="mt-2 max-w-[13rem] text-lg font-bold leading-tight text-white sm:text-xl">
+                  Your ideas belong in the real world.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.08] px-3 py-1.5 text-xs font-semibold text-emerald-200">
+                <span className="h-2 w-2 rounded-full bg-emerald-300 shadow-[0_0_12px_rgba(110,231,183,0.8)]" />
+                Enrolling now
+              </span>
+              <span className="font-code text-xs text-slate-500">{activeBatchDetails.batchCode}</span>
+            </div>
+
+            <h2 className="mt-8 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Learn by building
+              <span className="mt-1 block gradient-text">real-world tech.</span>
+            </h2>
+            <p className="mt-3 max-w-md text-sm leading-6 text-slate-400">
+              Pick a focused track, work on practical projects, and get guidance from mentors.
+            </p>
+
+            <div className="mt-7 grid grid-cols-2 gap-3">
+              {activeBatchDetails.domains.map((domain, index) => {
+                const DomainIcon = [Code2, Braces, BrainCircuit, BarChart3][index];
+                return (
+                <div
+                  key={domain.title}
+                  className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4 transition-colors hover:border-cyan-200/25 hover:bg-white/[0.06]"
+                >
+                  <span className={`mb-3 flex h-9 w-9 items-center justify-center rounded-xl ${index % 2 === 0 ? "bg-cyan-300/10 text-cyan-200" : "bg-indigo-300/10 text-indigo-200"}`}>
+                    <DomainIcon size={18} aria-hidden="true" />
+                  </span>
+                  <p className="text-sm font-semibold text-white">{domain.title}</p>
+                  <p className="mt-1 text-xs leading-5 text-slate-500">{domain.seats}</p>
+                </div>
+                );
+              })}
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+              <span className="inline-flex items-center gap-2 text-xs text-slate-400">
+                <Calendar size={15} className="text-cyan-300" />
+                {activeBatchDetails.startDate}
+              </span>
+              <button
+                type="button"
+                onClick={() => setActiveModal("active-batch")}
+                className="inline-flex items-center gap-2 rounded-full bg-cyan-300 px-4 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-100 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+              >
+                Explore cohort <ArrowRight size={15} />
+              </button>
+            </div>
+          </div>
+        </motion.aside>
+        </div>
+
         {/* ================= OFFICE PREMISES & FLOOR CAROUSEL ================= */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -457,7 +561,17 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="relative rounded-[32px] overflow-hidden border border-white/15 bg-black/40 shadow-[0_25px_70px_rgba(0,0,0,0.65)] group">
+          <div
+            className="relative rounded-[32px] overflow-hidden border border-white/15 bg-black/40 shadow-[0_25px_70px_rgba(0,0,0,0.65)] group"
+            onMouseEnter={() => setIsCarouselPaused(true)}
+            onMouseLeave={() => setIsCarouselPaused(false)}
+            onFocusCapture={() => setIsCarouselPaused(true)}
+            onBlurCapture={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) {
+                setIsCarouselPaused(false);
+              }
+            }}
+          >
             {/* Main Image Frame */}
             <div className="relative h-[300px] sm:h-[400px] md:h-[450px] w-full overflow-hidden">
               <AnimatePresence mode="wait">
@@ -520,6 +634,7 @@ export default function Hero() {
                       type="button"
                       onClick={() => setCurrentSlide(idx)}
                       aria-label={`Go to slide ${idx + 1}`}
+                      aria-pressed={idx === currentSlide}
                       className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                         idx === currentSlide
                           ? "w-8 bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.8)]"
@@ -538,6 +653,8 @@ export default function Hero() {
                   key={idx}
                   type="button"
                   onClick={() => setCurrentSlide(idx)}
+                  aria-label={`Show ${slide.title}`}
+                  aria-pressed={idx === currentSlide}
                   className={`relative h-14 sm:h-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
                     idx === currentSlide
                       ? "border-cyan-400 scale-[1.01] shadow-[0_0_15px_rgba(34,211,238,0.35)]"
@@ -667,6 +784,7 @@ export default function Hero() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveModal(null)}
+            role="presentation"
             className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
           >
             {/* MODAL 1: ACTIVE INTERNSHIP DETAILS */}
@@ -676,6 +794,9 @@ export default function Hero() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.94, y: 20 }}
                 onClick={(e) => e.stopPropagation()}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="active-batch-title"
                 className="w-full max-w-3xl rounded-3xl bg-[#0b1020] border border-cyan-400/30 p-6 md:p-8 shadow-2xl text-left relative"
               >
                 <button
@@ -696,7 +817,7 @@ export default function Hero() {
                   </span>
                 </div>
 
-                <h3 className="font-display text-2xl md:text-3xl font-extrabold text-white">
+                <h3 id="active-batch-title" className="font-display text-2xl md:text-3xl font-extrabold text-white">
                   Active Internship Batch (Nov – Jan)
                 </h3>
 
@@ -776,6 +897,9 @@ export default function Hero() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.94, y: 20 }}
                 onClick={(e) => e.stopPropagation()}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="alumni-portal-title"
                 className="w-full max-w-4xl rounded-3xl bg-[#0b1020] border border-purple-400/30 p-6 md:p-8 shadow-2xl text-left relative"
               >
                 <button
@@ -792,7 +916,7 @@ export default function Hero() {
                   Alumni Verification Portal
                 </div>
 
-                <h3 className="font-display text-2xl md:text-3xl font-extrabold text-white">
+                <h3 id="alumni-portal-title" className="font-display text-2xl md:text-3xl font-extrabold text-white">
                   Intern Performance &amp; Certificate Lookup
                 </h3>
                 <p className="text-sm text-gray-400 mt-1">
